@@ -19,3 +19,12 @@ Every post in the archive has some metadata that can be filled automatically or 
 - User can see if new data is available for syncing
 - User can see new data being fetched and updated on their screen
 - User can not edit a metadata field if another user is already editing it
+
+## Implementation
+```
+MetadataEditorRoute
+    join
+    startEdit(metadataKey, currentValue)
+    stopEdit(metadataKey, finalValue)
+    leave
+```
