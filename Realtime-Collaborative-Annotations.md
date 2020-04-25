@@ -43,3 +43,14 @@ MetadataEditorModel
    getData()
    
 ```
+
+end with an image of folder structure to show how the code is organized
+
+## Testing
+
+## Use
+
+## Demo
+add a video of the feature 
+
+## Changelog
