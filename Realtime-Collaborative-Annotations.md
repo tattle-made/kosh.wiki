@@ -13,3 +13,9 @@ Every post in the archive has some metadata that can be filled automatically or 
 ## Spec
 - Developer can define the fields in a template
 - User can view the metadata 
+- User can see who else is viewing the page
+- User can see other users who are editing the page
+- User can see which parts of the form are being edited by which user
+- User can see if new data is available for syncing
+- User can see new data being fetched and updated on their screen
+- User can not edit a metadata field if another user is already editing it
