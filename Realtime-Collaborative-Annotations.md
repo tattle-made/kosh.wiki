@@ -3,7 +3,6 @@
 - Spec
 - Implementation
 - Testing
-- Use
 - Demo
 - Changelog
 
@@ -47,9 +46,16 @@ MetadataEditorModel
 end with an image of folder structure to show how the code is organized
 
 ## Testing
+unit tests
+- Testing the controller classes
+integration test
+- controller and sql
+- controller and redis
+- controller and socket
+integration test
+- socket client connecting to the server and controller, redis, sql
 
-## Use
-
+run `npm test` to run the test suite. If it fails something's up.
 ## Demo
 add a video of the feature 
 
