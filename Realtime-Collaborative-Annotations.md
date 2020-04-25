@@ -22,9 +22,24 @@ Every post in the archive has some metadata that can be filled automatically or 
 
 ## Implementation
 ```
-MetadataEditorRoute
+MetadataEditorRoomRoute
     join
     startEdit(metadataKey, currentValue)
     stopEdit(metadataKey, finalValue)
     leave
+```
+```
+MetadataEditorRoomController
+    createRoom
+    initData
+    getData
+    addUser
+    removeUser
+    addEdit(userId, metadataKey, currentvalue)
+    stopEdit(userId, metadataKey, finalValue)
+```
+```
+MetadataEditorModel
+   getData()
+   
 ```
