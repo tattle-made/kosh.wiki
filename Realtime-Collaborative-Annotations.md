@@ -21,14 +21,15 @@ Every post in the archive has some metadata that can be filled automatically or 
 
 ## Implementation
 ```
-MetadataEditorRoomRoute
+MetadataEditorRoute
     join
     startEdit(metadataKey, currentValue)
     stopEdit(metadataKey, finalValue)
     leave
+    getMetadata(postId)
 ```
 ```
-MetadataEditorRoomController
+MetadataEditorController
     createRoom
     initData
     getData
@@ -38,12 +39,24 @@ MetadataEditorRoomController
     stopEdit(userId, metadataKey, finalValue)
 ```
 ```
-MetadataEditorModel
-   getData()
-   
+MetadataEditorCacheModel
+   getMetadata()
+   storeMetadataItem(metadataKey, value)
+   initRedisStoreWithSqlData(postId, templateId)
+   syncSQLWithRedisData(postId, templateId)
 ```
-
-end with an image of folder structure to show how the code is organized
+```
+MetadataRedisModel
+   addEditMetadataItem(postId, templateId, metadataKey, metadataValue)
+   getMetadataItem(postId, templateId, metadataKey)
+   getMetadata(postId, templateId)
+```
+```
+MetadataSQLModel
+   addEditMetadataItem(postId, templateId, metadataKey, metedataValue)
+   addEditMetadata(postId, templateId, metadata)
+   getMetadata(postId, templateId)
+```
 
 ## Testing
 unit tests
