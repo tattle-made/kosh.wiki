@@ -18,6 +18,7 @@ Every post in the archive has some metadata that can be filled automatically or 
 - User can see if new data is available for syncing
 - User can see new data being fetched and updated on their screen
 - User can not edit a metadata field if another user is already editing it
+- User can see their connectivity status
 
 ## Implementation
 ![System Diagram](https://raw.githubusercontent.com/tattle-made/kosh/master/docs/images/annotations-sys-diag.png)
