@@ -20,6 +20,12 @@ Every post in the archive has some metadata that can be filled automatically or 
 - User can not edit a metadata field if another user is already editing it
 
 ## Implementation
+![System Diagram](https://raw.githubusercontent.com/tattle-made/kosh/master/docs/images/annotations-sys-diag.png)
+
+The software is implemented using a MVC pattern. 
+
+### MetadataEditorRoute
+This class is responsible for exposing public endpoints for clients to interact with. It will have a mix of WebSocket endpoints for realtime data flows and a REST API to fetch all metadata at once. It is a lean class that just defines the public routes and the routes the incoming requests to the MetadataEditorController
 ```
 MetadataEditorRoute
     join
@@ -28,6 +34,8 @@ MetadataEditorRoute
     leave
     getMetadata(postId)
 ```
+### MetadataEditorController
+This class handles the business logic of the real time annotations. Which mainly includes accessing and reading data correctly by integrating with the Model classes.
 ```
 MetadataEditorController
     createRoom
@@ -38,6 +46,8 @@ MetadataEditorController
     addEdit(userId, metadataKey, currentvalue)
     stopEdit(userId, metadataKey, finalValue)
 ```
+### MetadataEditorCacheModel
+This acts as a wrapper class over the Redis and SQL models to hide the implementation details from MetadataEditorController. It wraps everything in a clean API for the controller to consume.
 ```
 MetadataEditorCacheModel
    getMetadata()
